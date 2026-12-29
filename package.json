@@ -1,0 +1,17 @@
+{
+  "name": "ai-governance-workbench",
+  "version": "1.0.0",
+  "description": "Offline-first AI Governance Workbench & Portfolio Studio (NIST AI RMF 1.0/2.0, MIT AI Risk Repository, EU AI Act, ISO/IEC 42001).",
+  "scripts": {
+    "start": "python3 -m http.server 8765"
+  },
+  "keywords": [
+    "ai-governance",
+    "nist-ai-rmf",
+    "iso-42001",
+    "eu-ai-act",
+    "mit-ai-risk-repository",
+    "grc"
+  ],
+  "license": "MIT"
+}

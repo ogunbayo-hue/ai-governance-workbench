@@ -1,0 +1,18 @@
+{
+  "name": "AI Governance Workbench",
+  "short_name": "AI Gov",
+  "description": "Offline-first AI Governance Workbench & Portfolio Studio (NIST AI RMF 1.0/2.0, MIT AI Risk Repository, EU AI Act, ISO/IEC 42001).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fa",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

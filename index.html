@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Offline-first AI Governance Workbench &amp; Portfolio Studio for NIST AI RMF 1.0/2.0, MIT AI Risk Repository, EU AI Act, and ISO/IEC 42001." />
+  <meta name="theme-color" content="#0f766e" />
+  <title>AI Governance Workbench — Offline Learning & Portfolio Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='700' fill='%23fff'%3EAIG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AIG</div>
+        <div>
+          <div class="brand-title">AI Governance</div>
+          <div class="brand-sub">Offline Workbench</div>
+        </div>
+      </div>
+
+      <nav class="nav-groups">
+        <div class="nav-group">
+          <div class="nav-label">Learn &amp; Structure</div>
+          <button class="nav-item active" data-view="overview">Overview &amp; Maturity</button>
+          <button class="nav-item" data-view="sprint">10-Day Skill Sprint</button>
+          <button class="nav-item" data-view="nist">NIST RMF &amp; IR 8605 Security</button>
+          <button class="nav-item" data-view="mit-risks">MIT AI Risk Taxonomy</button>
+          <button class="nav-item" data-view="industries">Laws by Industry</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Work Product Studios</div>
+          <button class="nav-item" data-view="risk-assessment">AI Risk Assessment</button>
+          <button class="nav-item" data-view="governance-template">Governance Charter</button>
+          <button class="nav-item" data-view="eu-checklist">EU AI Act Checklist</button>
+          <button class="nav-item" data-view="iso-42001">ISO 42001 Readiness &amp; SoA</button>
+          <button class="nav-item" data-view="vendor-inventory">Vendor AI &amp; System Inventory</button>
+          <button class="nav-item" data-view="failures">AI Failure Analyzer</button>
+          <button class="nav-item" data-view="controls-register">Controls, Tests &amp; Register</button>
+          <button class="nav-item" data-view="lifecycle-pack">Lifecycle 8-Artifact Pack</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Career &amp; Portfolio</div>
+          <button class="nav-item" data-view="volunteer">Nonprofit Volunteering</button>
+          <button class="nav-item" data-view="interview-prep">Interview Prep &amp; Mock</button>
+          <button class="nav-item" data-view="github-guide">GitHub Portfolio Guide</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-pill">100% Offline &bull; LocalStorage Saved</div>
+        <button class="btn btn-primary btn-sm" id="export-docs-btn" title="Download the complete AI Governance Workbench documentation as Markdown" style="margin-bottom:6px;width:100%;">Download Docs (.md)</button>
+        <button class="btn btn-ghost btn-sm" id="export-all-btn" title="Download all your saved work as a single JSON backup" style="width:100%;">Backup All Work (.json)</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+        <div class="topbar-title" id="topbar-title">Overview &amp; Governance Maturity</div>
+        <div class="topbar-actions">
+          <span class="save-indicator" id="save-indicator">Saved locally</span>
+        </div>
+      </header>
+
+      <div class="view-container" id="view-container">
+        <!-- Views are rendered dynamically by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (location.protocol !== "file:") {
+      var manifest = document.createElement("link");
+      manifest.rel = "manifest";
+      manifest.href = "./manifest.webmanifest";
+      document.head.appendChild(manifest);
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+    }
+  </script>
+</body>
+</html>
